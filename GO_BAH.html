@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Projet Web - Jeu de Go</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="GO_BAH.css" rel="stylesheet" />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-secondary bg-secondary mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="#">Jeu de Go</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav nav-tabs border-0" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#presentation"
+                type="button"
+              >
+                Présentation
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#regles"
+                type="button"
+              >
+                Règles du Jeu
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#jouer"
+                type="button"
+              >
+                Jouer au Go
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="presentation">
+          <div class="card p-4 shadow-sm">
+            <nav class="nav">
+              <a class="nav-link active" aria-current="page" href="#intro"
+                >Introduction</a
+              >
+              <a class="nav-link" href="#histoire">Histoire</a>
+              <a class="nav-link" href="#cours">Cours</a>
+            </nav>
+            <h2>Bienvenue au Jeu de Go</h2>
+            <p>
+              Le jeu de go est né en Chine il y a plusieurs milliers d'années.
+              Il se joue au Japon depuis 1200 ans, mais il ne s'est répandu que
+              récemment en Occident. Le but du jeu est la constitution de
+              territoires en utilisant un matériel des plus simples : un
+              plateau, appelé <strong>goban</strong>, sur lequel est tracé un
+              quadrillage et des pions, appelés <strong>pierres</strong>, que
+              l'on pose sur les intersections de ce quadrillage à tour de rôle.
+              Les règles s'apprennent en quelques minutes et permettent aux
+              débutants de faire rapidement des parties passionnantes. Ensuite,
+              ceux qui voudront explorer plus avant les subtilités du jeu
+              pourront rejoindre un club et participer à des tournois. Ils
+              pourront alors constater que sous son apparente simplicité qui le
+              rend accessible même aux plus jeunes, le jeu de go est d'une
+              richesse inépuisable. En attendant, ces quelques pages guideront
+              leurs premiers pas.
+            </p>
+            <img
+              src="https://img-31.ccm2.net/6swPhqJGyMWKXN4YzI-NCGvxhH4=/910x/smart/12c6e6c85582494fa4d97caffebc94c8/ccmcms-hugo/24592082.jpg"
+              class="rounded mx-auto d-block w-50 mb-4"
+              alt="go"
+            />
+            <h3 class="text-center" id="intro">Introduction au jeu de Go</h3>
+            <p>
+              Le jeu de go est de jeu de réflexion d’origine chinoise qui se
+              joue à deux (l’un ayant les pierres (pions) blanches, l’autre les
+              noires). A partir d’un plateau de jeu initialement vide, les
+              joueurs placent à tour de rôle des pions (pierres) blancs ou noirs
+              sur les <strong>intersections</strong>. Les pierres posées ne
+              pourront pas se déplacer au cours de la partie, elles pourront
+              seulement être retirées si elles sont prises.
+            </p>
+            <img
+              src="images/goban1.png"
+              alt=""
+              class="rounded mx-auto d-block w-50 mb-4"
+            />
+            <h5>Objectif d'une partie</h5>
+            <p>
+              L’objectif d’une partie est d’entourer un
+              <strong>territoire</strong> (ou des territoires) plus grand(s) que
+              celui de l’adversaire. Un territoire est un ensemble
+              d’intersections libres délimitées par des pierres d’une même
+              couleur ou par des bords du goban.
+            </p>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3">
+                <img src="images/exemple_go.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9">
+                <strong>Exemple.</strong> Sur cette figure, on peut voir 2
+                territoires : un territoire noir de 7 intersections en haut à
+                gauche et un territoire blanc en bas et à droite de 24
+                intersections. Noir aura donc 7 points et blanc 24 points (dans
+                le système de comptage de points japonais, cf. plus bas et sans
+                compter d’éventuels prisonniers).
+              </div>
+            </div>
+
+            <h5>Plateau de jeu</h5>
+            <p>
+              Le jeu de go se joue traditionnellement sur un plateau de 19 x 19
+              intersections. 9 intersections ont un point plus gros, nommé
+              hochi. Ils serviront à placer les pierres de handicap (cf. plus
+              bas). Mais pour débuter, il est également possible de jouer sur
+              des plateaux 9x9 ou 13x13 intersections. Ils ont respectivement 5
+              et 4 hochi.
+            </p>
+            <img
+              src="images/plateau.png"
+              alt=""
+              class="rounded mx-auto d-block w-50 mb-4"
+            />
+            <h2 class="text-center" id="histoire">Histoire du go</h2>
+            <h5>Les origines</h5>
+            <p>
+              Les origines du go restent mystérieuses. Une possibilité est qu'il
+              soit né au Tibet il y a plusieurs milliers d'années, ce qui en
+              ferait le jeu le plus ancien encore pratiqué de nos jours.
+            </p>
+            <p>
+              En Chine, des légendes évoquent la paternité de l'empereur Yao
+              (2324-2206 avant J.C.) ou de son successeur Shun (2294-2184 avant
+              J.C.) qui auraient inventé ce jeu afin d'éduquer leurs fils.
+            </p>
+            <img
+              src="images/empereur yoa.png"
+              alt=""
+              class="rounded mx-auto d-block w-25 mb-4"
+            />
+            <h5>Période pré-classique</h5>
+            <p>
+              La période pré-classique s'étend jusqu'aux environs de l'an 1600.
+              Les premières références au go apparaissent dans les annales
+              Printemps et Automne (entre 722 et 481 avant J.C.). Confucius
+              (551-479 avant J.C.) évoque aussi le go dans ses "entretiens". Les
+              premiers traités de go apparaissent en Chine au IIIe siècle à la
+              fin de la dynastie des Han (25-220). La plus ancienne partie
+              connue a été publiée dans l'un de ces traités, "les diagrammes de
+              Wu", aux alentours de l'an 230. Elle aurait été jouée en l'an 195
+              par Sun Ce (175–200), prince de Wu, qui avait Noir, et Lu Fan
+              (?-228), son général, qui avait Blanc. La notation s'arrête
+              malheureusement après le coup 43 et le résultat est inconnu.
+            </p>
+            <img
+              src="images/preclassique.png"
+              alt=""
+              class="rounded mx-auto d-block w-25 mb-4"
+            />
+            <h5>Période moderne</h5>
+            <p>
+              La période moderne débute juste avant la Deuxième Guerre mondiale.
+              Les grands titres existants deviennent la propriété de sponsors
+              qui organisent des tournois richement dotés. D'autres titres sont
+              créés. La couverture médiatique prend de l'ampleur. Malgré la
+              guerre, les compétitions continuent. Du 4 au 6 août 1945 se joue à
+              Hiroshima la deuxième partie de la finale du troisième Honinbo,
+              entre Hashimoto Utaro et Iwamoto Kaoru. Or, le 6 août, la fameuse
+              bombe atomique "little boy" est larguée sur la ville. Par chance,
+              les dégâts sur le lieu du match sont mineurs, la partie se jouant
+              dans les faubourgs suite à l'insistance de la police pour qu'il en
+              soit ainsi.
+            </p>
+            <h2 class="text-center" id="cours">Cours de go</h2>
+            <h5>Méthode d'initiation</h5>
+            <p>
+              Différentes méthodes se sont développées pour permettre aux
+              débutants de tous âges de découvrir le jeu. Une méthode
+              d'initiation courante et efficace pour le pédagogue est
+              d'expliquer l'essentiel des règles qui est très brièvement :
+            </p>
+            <ol>
+              <li>Le déroulement et le but du jeu (faire des territoires).</li>
+              <li>Les règles de capture.</li>
+            </ol>
+
+            <p>
+              puis de pratiquer directement sur un goban de petite taille, de
+              préférence 6×6 ou 7×7. La petite taille permet de jouer des
+              parties rapidement et d'obtenir des positions simples - faciles à
+              appréhender au début. Le but est de faire découvrir les stratégies
+              (connecter ses pierres/couper les pierres de l'adversaire et faire
+              des territoires avec des pierres « impossibles à capturer ») par
+              la pratique directe du jeu plutôt que par des exposés théoriques
+              pénibles. Ensuite les exceptions aux règles telles que le ko ou le
+              seki et les notions stratégiques plus avancées (techniques de
+              capture, yeux, tsumegos, formes...) peuvent ainsi être amenées
+              progressivement, naturellement et logiquement.
+            </p>
+            <h5>Analyse des parties</h5>
+            <p>
+              Il y a une tradition de pédagogie très développée au go. En
+              pratique, à la fin de chaque partie de go, l'usage est de
+              remercier son adversaire lorsque l'on perd tandis que le joueur
+              gagnant a alors pour tâche de commenter la partie pour faire
+              progresser son adversaire. Le fait que l'on puisse jouer des
+              parties avec handicap et qu'il soit possible de jouer pédagogique
+              — méthode qui consiste pour le maître à ne pas jouer les coups les
+              plus forts, mais des coups compréhensibles pour son adversaire qui
+              l'aident à progresser — rendent l'approche du go particulièrement
+              accueillante pour les débutants.
+            </p>
+            <h5>Stratégie et tactique</h5>
+            <p>
+              Progresser au go réclame bien davantage que la simple mémorisation
+              des règles du jeu et un bon entraînement. Le développement
+              séculaire du jeu a en effet produit un corpus considérable de
+              positions de référence : fuseki, joseki, tsumego, yose, etc. ainsi
+              qu'un ensemble d'outils théoriques (tels que la notion d'«
+              influence »). Au Japon, le système, institutionnalisé de très
+              longue date, est figé et sépare drastiquement « professionnels »
+              et « amateurs » : le go professionnel est largement régi par la
+              cooptation et les candidats entrent dans les écoles de go comme
+              insei avant de gravir éventuellement les échelons. Dans le reste
+              du monde, le niveau de jeu est très variable selon les pays et les
+              compétitions. Au début du XXIe siècle, les joueurs occidentaux
+              capables de rivaliser avec les champions japonais, coréens ou
+              chinois étaient rarissimes. Au Japon et en Chine, les principes
+              stratégiques généraux ont souvent été exprimés sous la forme très
+              accessible de proverbes. En Occident, l'accès à ces informations
+              est compliqué par les difficultés linguistiques : la
+              quasi-totalité de la littérature technique du go est rédigée en
+              japonais, chinois ou coréen, mais des traductions sont éditées
+              depuis la hausse de la popularité du go en Occident. Enfin, des
+              sites internet dédiés au go, tel que les wiki Sensei's Library (en
+              anglais), ou l'Encygopédie[N 8] (en français), permettent de
+              partager les connaissances théoriques.
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="regles">
+          <div class="card p-4 shadow-sm w-75 mx-auto">
+            <h2>Règles du jeu</h2>
+            <h5>Placement des pierres</h5>
+            <p>
+              Les joueurs placent à tour de rôle une pierre de leur couleur sur
+              n’importe quelle intersection libre du goban (la seule contrainte
+              est qu’il est interdit au joueur de placer une pierre sur une
+              intersection qui rend cette pierre prise).
+            </p>
+            <h5>vocabulaire</h5>
+            <p>
+              On dit que 2 intersections sont <strong>voisines</strong> si et
+              seulement si elles sont sur la même ligne (horizontalement ou
+              verticalement) et sans autre intersection entre elles. Toute
+              intersection a donc 4 intersections voisines sauf les
+              intersections du bord qui n’ont que 3 voisines et celles des coins
+              qui n’en ont que 2.
+            </p>
+            <p>
+              2 pierres sont dites voisines si les intersections sur lesquelles
+              elles ont été placées sont voisines. On parle de
+              <strong>groupe de pierres</strong> pour 2 ou plus pierres de même
+              couleur et voisines. Donc 2 pierres situées en diagonale ne
+              forment pas un groupe car elles ne sont pas voisines. Le nombre de
+              <strong>libertés</strong> d’une pierre ou d’un groupe de pierres
+              est le nombre d’intersections libres voisines de ce groupe ou de
+              cette pierre.
+            </p>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25">
+                <img src="images/ex-voc.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9">
+                <strong>Exemple.</strong> Dans la figure ci-contre, les pierres
+                blanches marquées d’une croix forment un groupe. Elles ont 5
+                libertés (a, b, c, d, e).
+              </div>
+            </div>
+            <h5>Règle de la prise</h5>
+            <p>
+              Lorsqu’un joueur joue une pierre qui enlève la dernière liberté
+              d’un groupe de pierres (ou d’une pierre), ces pierres sont prises
+              et retirées du goban. Les pierres retirées sont alors ajoutées aux
+              prisonniers du joueur.
+            </p>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25">
+                <img src="images/prise1.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9">
+                <strong>Exemple.</strong> Le groupe de pierres blanches marquées
+                d’une croix ne possède qu’une seule liberté (intersection a). Si
+                Noir joue en a, il prendra les trois pierres blanches.
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25">
+                <img src="images/prise2.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9">
+                <strong>Suite de l'exemple.</strong> Le joueur Noir a joué la
+                pierre 1 (intersection a de la figure précédente), il a donc
+                pris les 3 pierres blanches.
+              </div>
+            </div>
+            <h5>Retour sur la placement des pierres</h5>
+            <div class="row border-1">
+              <div class="col-md-3 d-flex mb-3 w-25 border">
+                <img src="images/place1.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9 border mb-3">
+                Un joueur ne peut pas placer une pierre sur une intersection qui
+                n’a pas d’intersection voisine libre. Dans la figure ci-contre,
+                le joueur blanc ne peut ni jouer en b ni en c.
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25 border">
+                <img src="images/place2.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9 border mb-3">
+                Néanmoins, blanc peut jouer en a, car une pierre blanche en a
+                enlève la dernière liberté du groupe de pierres noires. En
+                posant sa pierre en a, blanc capture donc les 5 pierres noires.
+                Sa pierre aura donc 3 libertés.
+              </div>
+            </div>
+            <h5>Règle du ko</h5>
+            <p>
+              Il existe une deuxième règle contraignant le placement d’une
+              pierre sur le goban : la règle du ko (= éternité). Cette règle
+              évite d’avoir une partie infinie.
+            </p>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25 border">
+                <img src="images/ko.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9 border mb-3">
+                Dans la figure de gauche, noir peut jouer en a, car en faisant
+                cela il capture la pierre blanche (et obtient donc la situation
+                de la figure de droite). Mais blanc pourrait alors jouer en b
+                pour capturer la pierre 1 et se retrouver dans la situation de
+                la figure de gauche. Et ainsi de suite indéfiniment…
+              </div>
+            </div>
+            <p>
+              Pour éviter cela, la règle du ko précise qu’il est interdit que le
+              goban soit dans un état dans lequel il a déjà été dans le passé.
+              Ainsi lorsque noir joue en a, blanc n’a pas le droit de jouer en b
+              tout de suite. Il doit donc jouer ailleurs. Si noir joue aussi
+              ailleurs, blanc peut alors reprendre en b (la situation du goban
+              ayant changé grâce aux deux pierres ajoutées). Noir n’a pas le
+              droit de reprendre tout de suite en a. Il doit donc jouer
+              ailleurs…
+            </p>
+            <h5>Fin de partie</h5>
+            <p>
+              A chaque tour, le joueur a le choix entre jouer une pierre ou de
+              passer. Lorsqu’il passe, il ne pose pas de pierre sur le goban
+              mais donne un prisonnier au joueur adverse et c’est immédiatement
+              à l’autre joueur de jouer. Si les 2 joueurs passent à la suite la
+              partie est finie. Pour déterminer le gagnant, il faut maintenant
+              que l’application compte les points.
+            </p>
+            <h5>Comptage des points</h5>
+            <p>
+              La méthode de comptage des points varie en fonction du pays
+              (Chine, Japon notamment). Vous implémenterez la méthode utilisée
+              en France (très proche de la méthode japonaise). Elle peut être
+              décomposée en 4 étapes (une fois que les 2 joueurs ont passé) :
+            </p>
+            <ul>
+              <li>
+                (1) Retirer les pierres mortes du goban. Cette phase peut être
+                assez délicate d’un point de vue algorithmique. Vous demanderez
+                donc à l’utilisateur de choisir lui-même les pierres qu’il
+                considère comme mortes, ce qui les enlèvera du goban. Vous
+                ajouterez le nombre de pierres enlevées des prisonniers de
+                chaque joueur. La notion de pierres mortes du goban regroupent
+                souvent toutes les pierres isolées dans le territoire adverse.
+                C’est un concept difficile à appréhender sans avoir joué
+                quelques parties.
+              </li>
+              <li>
+                (2) Compter les territoires. Calculer le territoire de chacun
+                des joueurs, c’est à-dire le nombre d’intersections libres à
+                l’intérieur d’un groupe de pierres d’une couleur ou de bords du
+                goban.
+              </li>
+              <li>
+                (3) Retrancher le nombre de prisonniers du score de chaque
+                joueur.
+              </li>
+              <li>
+                (4) Le joueur blanc obtient un bonus (appelé komi) qui peut
+                varier entre 0,5 points et 7,5 points (paramètre de la partie).
+                Ce bonus vise à équilibrer l’avantage que possède noir en jouant
+                le premier coup et à empêcher toute égalité.
+              </li>
+            </ul>
+            <p>Vous obtenez donc le score final de chaque joueur.</p>
+            <div class="row">
+              <div class="col-md-3 d-flex mb-3 w-25">
+                <img src="images/points.png" class="img-thumbnail" alt="" />
+              </div>
+              <div class="col-md-9 mb-3">
+                <strong>Exemple.</strong> Dans la partie ci-contre, on considère
+                que au cours de la partie, blanc a fait 2 prisonniers noirs (il
+                a capturé 2 pierres noires) et noir n’a fait aucun prisonnier.
+                De plus le komi est de 7.5. (1) Les 3 pierres marquées d’une
+                croix sont considérées comme mortes, elles vont donc être
+                enlevées. Blanc a donc 2 prisonniers et Noir a maintenant 3
+                prisonniers. (2) Les 2 territoires de blanc totalisent 8 points,
+                ceux de Noir 15 points. (3) Après retranchement des prisonniers,
+                Blanc a 5 points et Noir a 12 points. (4) On ajoute le komi.
+                Blanc a donc 12.5 et Noir 12. Blanc gagne la partie de 0.5
+                points.
+              </div>
+            </div>
+            <h5>Paritie à handicap</h5>
+            <p>
+              Le jeu de go permet de réaliser des parties équilibrées entre 2
+              joueurs de niveaux différents. Pour cela un handicap est donné au
+              joueur le plus fort. Le joueur le plus faible prend alors les
+              noirs et obtient des pierres d’avance placées sur les hochi (de 2
+              à 4 sur 9x9, de 2 à 5 sur un 13x13 et de 2 à 9 sur des 19x19). Ces
+              pierres comptent comme le premier coup de la partie, c’est donc
+              ensuite à blanc de jouer. Le komi est alors fixé à 0.5 points.
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="jouer">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                  Configuration
+                </div>
+                <div class="card-body">
+                  <form id="config-form">
+                    <div class="mb-2">
+                      <label class="form-label"
+                        >Taille du plateau (Goban)</label
+                      >
+                      <select id="taille-goban" class="form-select">
+                        <option value="9">9x9 (Débutant)</option>
+                        <option value="13">13x13 (Intermédiaire)</option>
+                        <option value="19" selected>19x19 (Classique)</option>
+                      </select>
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label">Pierres de Handicap</label>
+                      <input
+                        type="number"
+                        id="handicap"
+                        class="form-control"
+                        min="2"
+                        max="9"
+                        value="0"
+                      />
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label">Komi (Bonus pour Blanc)</label>
+                      <select id="komi" class="form-select">
+                        <option value="0.5">0.5</option>
+                        <option value="6.5">6.5</option>
+                        <option value="7.5" selected>7.5</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Adversaire</label>
+                      <select id="mode-jeu" class="form-select">
+                        <option value="pvp">Joueur vs Joueur</option>
+                        <option value="pve">Joueur vs Ordinateur</option>
+                      </select>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-nouvelle-partie"
+                      class="btn btn-success w-100"
+                    >
+                      Démarrer la partie
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                  Score & Informations
+                </div>
+                <div class="card-body">
+                  <h5 class="text-center mb-3">
+                    Au tour de : <strong id="joueur-actuel">Noir</strong>
+                  </h5>
+                  <div class="d-flex justify-content-between">
+                    <p>
+                      <strong>Noir :</strong>
+                      <span id="prisonniers-noir">0</span> capturé(s)
+                    </p>
+                    <p>
+                      <strong>Blanc :</strong>
+                      <span id="prisonniers-blanc">0</span> capturé(s)
+                    </p>
+                  </div>
+                  <hr />
+                  <div class="d-grid gap-2">
+                    <button id="btn-passer" class="btn btn-warning">
+                      Passer son tour
+                    </button>
+                    <button id="btn-revoir" class="btn btn-outline-secondary">
+                      Revoir le coup précédent
+                    </button>
+                    <button id="btn-fin" class="btn btn-danger">
+                      Déclarer la fin de partie
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-8 text-center">
+              <div
+                class="card shadow-sm p-3 h-100 d-flex justify-content-center align-items-center"
+              >
+                <h4 id="message-jeu" class="text-muted mb-3">
+                  Configurez la partie et cliquez sur "Démarrer"
+                </h4>
+
+                <div id="goban-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-score" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Résultat de la partie</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="contenu-score"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Fermer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="GO_BAH.js"></script>
+  </body>
+</html>

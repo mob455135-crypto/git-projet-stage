@@ -1,0 +1,84 @@
+/* --- 1. LE PLATEAU (GOBAN) --- */
+#goban-container {
+  background-color: #dcb35c;
+  border: 3px solid #3d2314;
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+  margin: 0 auto;
+  display: grid;
+
+  max-width: 600px;
+  width: 100%;
+
+  /* ça force le plateau à rester parfaitement carré ! */
+  aspect-ratio: 1 / 1;
+}
+
+/* --- 2. LES INTERSECTIONS --- */
+.intersection {
+  position: relative;
+
+  /* la croix + sur chaque case avec des lignes noires */
+  /* le quadrillage global ! */
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 48%,
+      #111 48%,
+      #111 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      to right,
+      transparent 48%,
+      #111 48%,
+      #111 52%,
+      transparent 52%
+    );
+
+  cursor: pointer;
+}
+
+/* --- 3. LES PIERRES --- */
+.pierre {
+  width: 85%;
+  height: 85%;
+
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Le style de la pierre NOIRE */
+.pierre.noir {
+  background-color: #222;
+  box-shadow:
+    inset -3px -3px 5px rgba(255, 255, 255, 0.2),
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Le style de la pierre BLANCHE */
+.pierre.blanc {
+  background-color: #f8f8f8;
+  box-shadow:
+    inset -3px -3px 5px rgba(0, 0, 0, 0.2),
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 4. PETIT EFFET DE SURVOL --- */
+/* Quand le joueur passe sa souris sur une case vide, ça affiche un aperçu transparent de sa pierre */
+.pierre-fantome {
+  opacity: 0;
+}
+
+.intersection:hover .pierre-fantome.noir {
+  background-color: #222;
+  opacity: 0.4; /* Semi-transparent */
+}
+
+.intersection:hover .pierre-fantome.blanc {
+  background-color: #f8f8f8;
+  opacity: 0.6; /* Semi-transparent */
+}
